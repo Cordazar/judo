@@ -1,0 +1,28 @@
+{
+  "name": "judo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "videos": "node scripts/video-meta.mjs",
+    "deploy": "astro build && wrangler pages deploy dist --project-name judo",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "astro": "6.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.7",
+    "oxfmt": "^0.83.0",
+    "typescript": "5.9.3",
+    "wrangler": "^4.176.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
