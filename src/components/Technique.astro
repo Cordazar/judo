@@ -1,0 +1,76 @@
+---
+import type { Technique } from '../data/techniques';
+import { categories } from '../data/glossary';
+import meta from '../data/video-meta.json';
+
+interface Props {
+  t: Technique;
+  grades?: { slug: string; kyu: string; name: string }[];
+}
+const { t, grades = [] } = Astro.props;
+const info = (meta as Record<string, { title: string; author: string }>)[t.video];
+const kanji = info?.title.match(/^([぀-ヿ㐀-鿿]+)\s*\//)?.[1];
+const foreign = info && info.author !== 'KODOKAN' ? info.author : undefined;
+const cat = categories[t.category ?? t.kind];
+const watch = `https://www.youtube.com/watch?v=${t.video}`;
+---
+
+<article class="tech">
+  <div class="tech-head">
+    <div class="stack" style="gap: 0.5rem">
+      <h3 class="tech-title">
+        {t.name}
+        {kanji && (
+          <span class="kanji" lang="ja">
+            {kanji}
+          </span>
+        )}
+      </h3>
+      <ul class="parts" aria-label="Byggstenar">
+        {t.parts.map((p) => (
+          <li>
+            <b>{p.jp}</b>
+            <span>{p.sv}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="meaning">{t.meaning}</p>
+    </div>
+    {cat && (
+      <a class="badge" href={`/ordlista/#${cat.id}`}>
+        {cat.jp} · {cat.sv.toLowerCase()}
+      </a>
+    )}
+  </div>
+  {t.note && <p class="note">{t.note}</p>}
+  {grades.length > 0 && (
+    <p class="note">
+      Ingår i:{' '}
+      {grades.map((g, i) => (
+        <>
+          {i > 0 && ', '}
+          <a href={`/grad/${g.slug}/`}>
+            {g.kyu} ({g.name.toLowerCase()})
+          </a>
+        </>
+      ))}
+    </p>
+  )}
+  {foreign && <p class="note">Video från {foreign}.</p>}
+  <div class="tech-actions">
+    <button
+      type="button"
+      class="play"
+      data-video={t.video}
+      data-name={t.name}
+      aria-label={`Visa video: ${t.name}`}
+      aria-expanded="false"
+    >
+      Visa video
+    </button>
+    <a class="ext" href={watch} target="_blank" rel="noopener">
+      Öppna på YouTube ↗
+    </a>
+  </div>
+  <div class="video" hidden></div>
+</article>

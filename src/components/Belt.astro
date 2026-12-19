@@ -1,0 +1,9 @@
+---
+interface Props {
+  belt: [string, string?];
+}
+const { belt } = Astro.props;
+const style = `--main:${belt[0]};${belt[1] ? `--mark:${belt[1]}` : ''}`;
+---
+
+<span class="belt" style={style} aria-hidden="true"></span>

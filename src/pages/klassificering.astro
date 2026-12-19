@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Technique from '../components/Technique.astro';
+import VideoLoader from '../components/VideoLoader.astro';
+import { groups, parents } from '../data/kodokan';
+import { categories } from '../data/glossary';
+import { grades, techniqueNames } from '../data/grades';
+import { techniques } from '../data/techniques';
+
+const usedIn = (id: string) =>
+  grades.filter((g) => techniqueNames(g).some((n) => n.toLowerCase() === id));
+
+const sections = groups.map((g) => {
+  const items = g.items.map((entry) => {
+    const [name, alias] = entry.split('=');
+    const id = alias ?? name.toLowerCase();
+    const t = techniques[id];
+    if (!t) throw new Error(`Saknar teknik: ${entry}`);
+    return { t, name, grades: usedIn(id) };
+  });
+  return { ...g, cat: categories[g.category], items };
+});
+
+const total = sections.reduce((n, s) => n + s.items.length, 0);
+const inKodokan = new Set(
+  groups.flatMap((g) => g.items.map((e) => e.split('=')[1] ?? e.toLowerCase())),
+);
+// Tekniker i häftet som Kodokans lista inte har
+const bookOnly = [...new Set(grades.flatMap(techniqueNames).map((n) => n.toLowerCase()))]
+  .filter((id) => !inKodokan.has(id))
+  .map((id) => techniques[id]);
+---
+
+<Base
+  title="Kodokans klassificering – Gradering"
+  description="Alla Kodokans 100 judotekniker i åtta grupper, med videor och svenska översättningar."
+>
+  <div class="page-head">
+    <h1>Kodokans klassificering</h1>
+    <p class="lead">
+      Kodokan listar {total} tekniker i åtta grupper: fem för kast (Nage-waza) och tre för
+      markteknik (Katame-waza). Här finns alla, med video. De som ingår i graderingen visar vilken
+      grad de hör till.
+    </p>
+    <div class="jump-row">
+      <p class="eyebrow">Kodokans grupper</p>
+      <ul class="jump" aria-label="Hoppa till grupp">
+        {sections.map((s) => (
+          <li>
+            <a href={`#${s.cat.id}`}>
+              {s.cat.jp.replace('-waza', '')} ({s.items.length})
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    {bookOnly.length > 0 && (
+      <div class="jump-row">
+        <p class="eyebrow">Bollnäs Judo, utanför Kodokans lista</p>
+        <ul class="jump" aria-label="Hoppa till häftets egna tekniker">
+          <li>
+            <a href="#hafte">Bara i häftet ({bookOnly.length})</a>
+          </li>
+        </ul>
+      </div>
+    )}
+  </div>
+
+  {sections.map((s, i) => (
+    <section class="section" id={s.cat.id}>
+      {(i === 0 || s.parent !== sections[i - 1].parent) && (
+        <p class="eyebrow">
+          {parents[s.parent].jp} · {parents[s.parent].sv.toLowerCase()}
+        </p>
+      )}
+      <header>
+        <h2>{s.cat.jp}</h2>
+        <span>
+          {s.cat.sv} · {s.items.length} tekniker
+        </span>
+      </header>
+      {s.note && <p class="note">{s.note}</p>}
+      {s.items.map((it) => (
+        <Technique t={it.t} grades={it.grades} />
+      ))}
+    </section>
+  ))}
+
+  {bookOnly.length > 0 && (
+    <section class="section" id="hafte">
+      <header>
+        <h2>Bara i häftet</h2>
+        <span>{bookOnly.length} tekniker som Kodokans lista inte har</span>
+      </header>
+      <p class="note">
+        Dessa kräver graderingen men finns inte bland Kodokans 100. De flesta är varianter eller
+        inlärningsformer.
+      </p>
+      {bookOnly.map((t) => (
+        <Technique t={t} grades={usedIn(t.id)} />
+      ))}
+    </section>
+  )}
+  <VideoLoader />
+</Base>

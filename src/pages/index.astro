@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Belt from '../components/Belt.astro';
+import { grades, techniqueNames } from '../data/grades';
+
+const count = (g: (typeof grades)[number]) => techniqueNames(g).length;
+---
+
+<Base title="Gradering – Bollnäs Judo">
+  <div class="page-head">
+    <h1>Gradering</h1>
+    <p class="lead">
+      Tekniker för varje grad i Bollnäs Judo. Varje kast har sin kategori och en översättning byggd
+      av namnets delar, och till alla tekniker finns en video. Lär dig{' '}
+      <a href="/ordlista/">byggstenarna</a> så känner du igen hundra namn.
+    </p>
+  </div>
+  <ol class="grade-list">
+    {grades.map((g) => (
+      <li>
+        <a class="grade-link" href={`/grad/${g.slug}/`}>
+          <Belt belt={g.belt} />
+          <span>
+            <strong>{g.kyu}</strong> · {g.name}
+          </span>
+          <span class="count">{count(g)} tekniker</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>

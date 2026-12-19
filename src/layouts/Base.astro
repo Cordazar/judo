@@ -1,0 +1,100 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Graderingstekniker för Bollnäs Judo med svenska översättningar och videor från Kodokan.',
+} = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const nav = [
+  { href: '/', label: 'Grader', active: path === '/' || path.startsWith('/grad/') },
+  { href: '/klassificering/', label: 'Klassificering', active: path.startsWith('/klassificering') },
+  { href: '/ordlista/', label: 'Ordlista', active: path.startsWith('/ordlista') },
+];
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <script is:inline>
+      let stored = null;
+      try {
+        stored = localStorage.getItem('theme');
+      } catch {}
+      const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <div id="top" tabindex="-1"></div>
+    <nav class="site-nav" aria-label="Huvudmeny">
+      <div class="container">
+        <a class="brand" href="/">
+          Judo · gradering
+        </a>
+        {nav.map((n) => (
+          <a href={n.href} aria-current={n.active ? 'page' : undefined}>
+            {n.label}
+          </a>
+        ))}
+        <a href="https://fredin.co" target="_blank" rel="noopener noreferrer">
+          fredin.co
+          <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+          <span class="sr-only"> (öppnas i ny flik)</span>
+        </a>
+        <ThemeToggle />
+      </div>
+    </nav>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Innehållet följer Bollnäs Judos graderingshäfte. Videor från Kodokan om inget annat anges.
+        </p>
+        <p>
+          Byggstenarnas översättningar är inte officiella. De är till för att hjälpa dig minnas.
+        </p>
+      </div>
+    </footer>
+    <a class="to-top" href="#top" id="to-top" hidden>
+      ↑ Till toppen
+    </a>
+    <script>
+      const toTop = document.getElementById('to-top');
+      const sync = () => {
+        if (toTop) toTop.hidden = window.scrollY < 600;
+      };
+      addEventListener('scroll', sync, { passive: true });
+      sync();
+      toTop?.addEventListener('click', () => {
+        document.getElementById('top')?.focus({ preventScroll: true });
+      });
+    </script>
+    <script>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const next =
+          document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

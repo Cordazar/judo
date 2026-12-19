@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { terms, categories } from '../data/glossary';
+import { wordGroups } from '../data/judoord';
+
+const sorted = [...terms].sort((a, b) => a.jp.localeCompare(b.jp));
+---
+
+<Base title="Ordlista – Gradering">
+  <div class="page-head">
+    <h1>Ordlista</h1>
+    <p class="lead">
+      Judonamn är byggda av små delar. Lär dig delarna i stället för hundra enskilda namn:
+      <em>O-soto-gari</em> är "stor yttre skärning" och <em>Ko-uchi-gake</em> är "liten inre hake".
+    </p>
+  </div>
+
+  <ul class="jump" aria-label="Hoppa till">
+    <li>
+      <a href="#kategorier">Kastens kategorier</a>
+    </li>
+    <li>
+      <a href="#byggstenar">Byggstenar</a>
+    </li>
+    <li>
+      <a href="#judoord">Judoord</a>
+    </li>
+  </ul>
+
+  <section class="section" id="kategorier">
+    <header>
+      <h2>Kastens kategorier</h2>
+    </header>
+    <div class="table-wrap">
+      <table class="gloss">
+        <thead>
+          <tr>
+            <th>Kategori</th>
+            <th>Betyder</th>
+            <th>Video</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.values(categories).map((c) => (
+            <tr id={c.id}>
+              <td>{c.jp}</td>
+              <td>{c.sv}</td>
+              <td>
+                {c.video && (
+                  <a
+                    href={`https://www.youtube.com/watch?v=${c.video}`}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Kodokan ↗
+                  </a>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="byggstenar">
+    <header>
+      <h2>Byggstenar</h2>
+      <span>{terms.length} ord</span>
+    </header>
+    <p class="note" style="color: var(--muted)">
+      Märkta med * är tillagda av mig utöver listan från en svensk judoka. De bör du dubbelkolla.
+    </p>
+    <div class="table-wrap">
+      <table class="gloss">
+        <thead>
+          <tr>
+            <th>Japanska</th>
+            <th>Svenska</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((t) => (
+            <tr>
+              <td>
+                {t.jp}
+                {!t.core && ' *'}
+              </td>
+              <td>{t.sv}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="judoord">
+    <header>
+      <h2>Judoord</h2>
+      <span>Allmänna ord som du hör på mattan</span>
+    </header>
+    {wordGroups.map((g) => (
+      <div class="stack">
+        <h3>{g.title}</h3>
+        <div class="table-wrap">
+          <table class="gloss">
+            <tbody>
+              {g.words.map((x) => (
+                <tr>
+                  <td>{x.jp}</td>
+                  <td>{x.sv}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    ))}
+  </section>
+</Base>
