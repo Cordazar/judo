@@ -24,10 +24,18 @@ const nav = [
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#13171f" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Judo" />
     <script is:inline>
       let stored = null;
       try {
@@ -42,7 +50,7 @@ const nav = [
     <nav class="site-nav" aria-label="Huvudmeny">
       <div class="container">
         <a class="brand" href="/">
-          Judo · gradering
+          Judo<span class="nav-extra">&nbsp;· gradering</span>
         </a>
         {nav.map((n) => (
           <a href={n.href} aria-current={n.active ? 'page' : undefined}>
@@ -50,7 +58,7 @@ const nav = [
           </a>
         ))}
         <a href="https://fredin.co" target="_blank" rel="noopener noreferrer">
-          fredin.co
+          <span class="nav-extra">fredin.co</span>
           <svg class="ext-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7 17 17 7M8 7h9v9" />
           </svg>
@@ -87,6 +95,9 @@ const nav = [
       });
     </script>
     <script>
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+      }
       document.getElementById('theme-toggle')?.addEventListener('click', () => {
         const next =
           document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
