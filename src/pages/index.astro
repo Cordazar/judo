@@ -12,7 +12,7 @@ const count = (g: (typeof grades)[number]) => techniqueNames(g).length;
     <p class="lead">
       Tekniker för varje grad i Bollnäs Judo. Varje kast har sin kategori och en översättning byggd
       av namnets delar, och till alla tekniker finns en video. Lär dig{' '}
-      <a href="/ordlista/">byggstenarna</a> så känner du igen hundra namn.
+      <a href="/ordlista/#byggstenar">byggstenarna</a> så känner du igen hundra namn.
     </p>
   </div>
   <ol class="grade-list">
@@ -20,7 +20,7 @@ const count = (g: (typeof grades)[number]) => techniqueNames(g).length;
       <li>
         <a class="grade-link" href={`/grad/${g.slug}/`}>
           <Belt belt={g.belt} />
-          <span>
+          <span class="name">
             <strong>{g.kyu}</strong> · {g.name}
           </span>
           <span class="count">{count(g)} tekniker</span>

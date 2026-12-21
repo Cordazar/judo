@@ -120,6 +120,39 @@ li + li {
   font-weight: 700;
   margin-right: auto;
 }
+@media (max-width: 36rem) {
+  .container {
+    padding-inline: 1rem;
+  }
+  .site-nav .container {
+    flex-wrap: nowrap;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  .site-nav a {
+    white-space: nowrap;
+  }
+  /* Kvar för skärmläsare, borta för ögat */
+  .nav-extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-nav .container {
+    gap: 0.25rem 0.35rem;
+    font-size: 0.8rem;
+  }
+  .site-nav .dark-mode-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
 
 /* Mörkt läge-knapp, samma som på fredin.co */
 .dark-mode-toggle {
@@ -332,6 +365,10 @@ main {
 .grade-link:hover {
   border-color: var(--primary);
 }
+.grade-link .name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .grade-link strong {
   color: var(--h1);
 }
@@ -340,6 +377,22 @@ main {
   color: var(--muted);
   font-size: 0.875rem;
   white-space: nowrap;
+}
+@media (max-width: 36rem) {
+  .grade-link {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: 0.9rem;
+    row-gap: 0.1rem;
+  }
+  .grade-link .belt {
+    grid-row: span 2;
+    margin-top: 0.2rem;
+  }
+  .grade-link .count {
+    margin-left: 0;
+  }
 }
 
 /* Grade page */
