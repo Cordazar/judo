@@ -34,7 +34,7 @@ const base = { ukemi: [], kumi: [], nage: [], osae: [], shime: [], kansetsu: [],
 export const grades: Grade[] = [
   {
     ...base,
-    slug: '6-kyu-gul-markering',
+    slug: '6-kyu-vit-gult',
     kyu: '6:e kyu',
     name: 'Vit-gult bälte',
     belt: [WHITE, YELLOW],
@@ -96,7 +96,7 @@ export const grades: Grade[] = [
   },
   {
     ...base,
-    slug: '5-kyu-gult-orange-markering',
+    slug: '5-kyu-gul-orange',
     kyu: '5:e kyu',
     name: 'Gul-orange bälte',
     belt: [YELLOW, ORANGE],
@@ -177,7 +177,7 @@ export const grades: Grade[] = [
   },
   {
     ...base,
-    slug: '4-kyu-orange-gron-markering',
+    slug: '4-kyu-orange-gront',
     kyu: '4:e kyu',
     name: 'Orange-grönt bälte',
     belt: [ORANGE, GREEN],
@@ -265,7 +265,7 @@ export const grades: Grade[] = [
   },
   {
     ...base,
-    slug: '3-kyu-gront-bla-markering',
+    slug: '3-kyu-gron-blatt',
     kyu: '3:e kyu',
     name: 'Grön-blått bälte',
     belt: [GREEN, BLUE],
@@ -337,7 +337,7 @@ export const grades: Grade[] = [
   },
   {
     ...base,
-    slug: '2-kyu-blatt-brun-markering',
+    slug: '2-kyu-bla-brunt',
     kyu: '2:a kyu',
     name: 'Blå-brunt bälte',
     belt: [BLUE, BROWN],
