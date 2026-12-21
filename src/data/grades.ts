@@ -36,7 +36,7 @@ export const grades: Grade[] = [
     ...base,
     slug: '6-kyu-gul-markering',
     kyu: '6:e kyu',
-    name: 'Vitt bälte med gul markering',
+    name: 'Vit-gult bälte',
     belt: [WHITE, YELLOW],
     know: [
       {
@@ -98,7 +98,7 @@ export const grades: Grade[] = [
     ...base,
     slug: '5-kyu-gult-orange-markering',
     kyu: '5:e kyu',
-    name: 'Gult bälte med orange markering',
+    name: 'Gul-orange bälte',
     belt: [YELLOW, ORANGE],
     know: [
       {
@@ -179,7 +179,7 @@ export const grades: Grade[] = [
     ...base,
     slug: '4-kyu-orange-gron-markering',
     kyu: '4:e kyu',
-    name: 'Orange bälte med grön markering',
+    name: 'Orange-grönt bälte',
     belt: [ORANGE, GREEN],
     know: [
       {
@@ -267,7 +267,7 @@ export const grades: Grade[] = [
     ...base,
     slug: '3-kyu-gront-bla-markering',
     kyu: '3:e kyu',
-    name: 'Grönt bälte med blå markering',
+    name: 'Grön-blått bälte',
     belt: [GREEN, BLUE],
     know: [
       {
@@ -339,7 +339,7 @@ export const grades: Grade[] = [
     ...base,
     slug: '2-kyu-blatt-brun-markering',
     kyu: '2:a kyu',
-    name: 'Blått bälte med brun markering',
+    name: 'Blå-brunt bälte',
     belt: [BLUE, BROWN],
     know: [
       {
